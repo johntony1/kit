@@ -8,7 +8,7 @@ export default function Lab({ k }: { k: string }) {
   const C = NATIVE[k];
   if (!C) return <p style={{ color: "#fff", padding: 24 }}>No component "{k}". Have: {Object.keys(NATIVE).join(", ")}</p>;
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, padding: 16, background: "var(--bg)", minHeight: "100vh" }}>
+    <div style={{ position: "relative", zIndex: 1, display: "flex", flexWrap: "wrap", gap: 16, padding: 16, background: "var(--bg)", minHeight: "100vh" }}>
       {BOXES.map(([label, w, h, size]) => (
         <div key={label} style={{ width: w, height: h, position: "relative", borderRadius: 28, background: "var(--k-card)", boxShadow: "0 0 0 1px var(--k-line)", overflow: "hidden" }}>
           <Suspense fallback={null}><C size={size} /></Suspense>
